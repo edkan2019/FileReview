@@ -128,21 +128,20 @@ spatial relationships, definitions, and chronology.
 
 ## Report format
 
-Begin with the reviewed PDF, review date, review scope, and any abbreviation or
-importance definitions needed to read the report. Use this Markdown structure:
+Begin with the reviewed PDF, review date, review scope, and any abbreviations needed to read the report. Use this Markdown structure:
 
 ```markdown
 # PDF Consistency Review
 
 ## Common Discrepancies
 
-| Finding | Inconsistency | Importance |
-|---|---|---|
+| Finding | Inconsistency |
+|---|---|
 
 ## Additional Discrepancies
 
-| Finding | Inconsistency | Importance |
-|---|---|---|
+| Finding | Inconsistency |
+|---|---|
 
 ## Limitations
 ```
@@ -154,31 +153,24 @@ importance definitions needed to read the report. Use this Markdown structure:
 - **Finding:** number Common Discrepancies consecutively C1, C2, etc., and
   Additional Discrepancies A1, A2, etc., starting at 1 in each section without
   leading zeros. State the issue and whether it is a contradiction, omission,
-  ambiguity, or possible inconsistency. Do not report informational-only
-  entries where no discrepancy is established.
+  ambiguity, or possible inconsistency. Omit checks where no discrepancy is
+  established; do not label substantive findings Informational or suppress them.
 - **Inconsistency:** use one bullet list per finding. The first bullet is the
-  overall explanation; subsequent bullets give supporting evidence. Start
-  every evidence bullet with the PDF page number, then the additional source
-  reference and evidence, for example `PDF p44 — MM Sheet 5/58, Other Details
-  item 4: “388.25”`. Do not put the page reference at the end of the bullet.
-  For contradictions, cite both statements; for omissions, cite the requirement
-  or positive record and the missing counterpart without inventing a quotation.
-  Preserve units and precision. Avoid repeating facts, quotations, or context.
-  Do not create a separate Evidence section or Location column.
-- **Importance:** each cell must contain exactly one plain value: Low, Medium,
-  or High. Do not add explanations, formatting, qualifiers, or other text in
-  this column. This is document-correction priority, not an engineering safety
-  rating. High = material history, assessment, or scoring statement; Medium =
-  inventory, required-detail, or traceability gap; Low = limited or
-  definition-dependent clarification. Keep uncertainty and relevant conditional
-  context in the explanation bullet; omit informational-only findings.
+  overall explanation; subsequent bullets give supporting evidence. Start each
+  evidence bullet with the page label and source reference, for example
+  `Page 44 — MM Sheet 5/58, Other Details item 4: “388.25”`. Do not use the
+  prefix `PDF p`. For contradictions, cite both statements; for omissions,
+  cite the requirement or positive record and the missing counterpart without
+  inventing a quotation. Preserve units and precision. Avoid repeating facts,
+  quotations, or context. Do not create a separate Evidence section or Location
+  column.
 - **Limitations:** always last. State unreadable details, unavailable rules or
   inputs, uncertain image transcription, and coverage limits. Never claim
   unreadable content was reviewed or agreement proves engineering correctness.
 
 Do not include a Verdict section, skill-coverage audit, proposed skill
-amendments, separate callouts section, separate Evidence section, or Evidence or
-Location column in finding tables. If no discrepancies are found, say so
-briefly and retain review scope and limitations. For a category with no
+amendments, separate callouts section, separate Evidence section, Importance
+column, Evidence column, or Location column. If no discrepancies are found,
+say so briefly and retain review scope and limitations. For a category with no
 findings, say so instead of inventing rows.
 
