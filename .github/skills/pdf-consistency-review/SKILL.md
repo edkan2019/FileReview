@@ -117,8 +117,9 @@ spatial relationships, definitions, and chronology.
 - Account for supplied reviewer comments separately from document claims. Give
   each relevant comment a disposition: issue, possible issue, conditional or
   informational check, or unreadable. Evaluate stated conditions against the
-  document; a comment is not proof of error. Integrate its status into the
-  related finding's Importance entry.
+  document; a comment is not proof of error. Include relevant comment context in
+  a related finding only when it clarifies the issue; omit comment-only items
+  that establish no discrepancy.
 - Do not turn missing applicability into a mandatory-work failure or claim
   maintenance is wholly absent when routine maintenance is provided. Record
   unreadable content and missing rule/input evidence. Do not call uncertain
@@ -128,8 +129,7 @@ spatial relationships, definitions, and chronology.
 ## Report format
 
 Begin with the reviewed PDF, review date, review scope, and any abbreviation or
-importance definitions needed to read the report. Use this Markdown structure
-with four main sections in this order:
+importance definitions needed to read the report. Use this Markdown structure:
 
 ```markdown
 # PDF Consistency Review
@@ -144,11 +144,6 @@ with four main sections in this order:
 | Finding | Inconsistency | Importance |
 |---|---|---|
 
-## Evidence
-
-| Finding | Evidence |
-|---|---|
-
 ## Limitations
 ```
 
@@ -158,36 +153,32 @@ with four main sections in this order:
   it. Grouping does not determine importance or certainty.
 - **Finding:** number Common Discrepancies consecutively C1, C2, etc., and
   Additional Discrepancies A1, A2, etc., starting at 1 in each section without
-  leading zeros. Use matching IDs in Evidence. State the issue and whether it
-  is a contradiction, omission, ambiguity, possible inconsistency, or no
-  contradiction established.
-- **Inconsistency:** exactly one concise bullet point per finding explaining
-  the specific difference and necessary uncertainty. Use a single `ul` with
-  one `li` inside the Markdown table cell. Do not split into subpoints or
-  duplicate source quotations in this column.
-- **Importance:** document-correction priority, not an engineering safety
+  leading zeros. State the issue and whether it is a contradiction, omission,
+  ambiguity, or possible inconsistency. Do not report informational-only
+  entries where no discrepancy is established.
+- **Inconsistency:** use one bullet list per finding. The first bullet is the
+  overall explanation; subsequent bullets give supporting evidence. Start
+  every evidence bullet with the PDF page number, then the additional source
+  reference and evidence, for example `PDF p44 — MM Sheet 5/58, Other Details
+  item 4: “388.25”`. Do not put the page reference at the end of the bullet.
+  For contradictions, cite both statements; for omissions, cite the requirement
+  or positive record and the missing counterpart without inventing a quotation.
+  Preserve units and precision. Avoid repeating facts, quotations, or context.
+  Do not create a separate Evidence section or Location column.
+- **Importance:** each cell must contain exactly one plain value: Low, Medium,
+  or High. Do not add explanations, formatting, qualifiers, or other text in
+  this column. This is document-correction priority, not an engineering safety
   rating. High = material history, assessment, or scoring statement; Medium =
   inventory, required-detail, or traceability gap; Low = limited or
-  definition-dependent clarification; Informational = compatible statements or
-  conditional comments. Preserve possible/unverified status independently of
-  priority. Note a reviewer comment's conditional/informational status here,
-  including when its associated finding has a different priority.
-- **Evidence:** immediately after Additional Discrepancies, provide one entry
-  per finding keyed by the same C/A ID. Keep supporting quotations and source
-  locations here, not in the finding tables. For each source, give PDF pages
-  and an additional reference such as a printed sheet, section, paragraph,
-  table row/item, caption, or drawing label. PDF pages remain primary. If no
-  additional reference exists, describe the passage/image position rather
-  than invent a row or sheet number. For contradictions, quote both statements.
-  For omissions, cite the requirement/positive record and missing counterpart
-  without inventing a quotation. Preserve units and precision; add only brief
-  verification context needed for understanding.
+  definition-dependent clarification. Keep uncertainty and relevant conditional
+  context in the explanation bullet; omit informational-only findings.
 - **Limitations:** always last. State unreadable details, unavailable rules or
   inputs, uncertain image transcription, and coverage limits. Never claim
   unreadable content was reviewed or agreement proves engineering correctness.
 
 Do not include a Verdict section, skill-coverage audit, proposed skill
-amendments, separate callouts section, or a Location or Evidence column in finding tables.
-If no issues are found, say so briefly and retain review scope and limitations.
-For a category with no findings, say so instead of inventing rows.
+amendments, separate callouts section, separate Evidence section, or Evidence or
+Location column in finding tables. If no discrepancies are found, say so
+briefly and retain review scope and limitations. For a category with no
+findings, say so instead of inventing rows.
 
